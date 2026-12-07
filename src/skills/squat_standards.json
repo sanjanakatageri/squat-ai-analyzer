@@ -1,0 +1,113 @@
+{
+  "skill_name": "Low-Bar Back Squat Biomechanical Assessment",
+  "source_document": "Document_for_skill.pdf (Reference Pages 1-35 / Combined Pages 4-38)",
+  "version": "1.0.0",
+  "camera_view_constraints": {
+    "required_view": "Side-view (profile) at approximately 90 degrees to the lifter's sagittal plane",
+    "observable_landmarks": [
+      "ear",
+      "shoulder",
+      "hip (greater trochanter/crease)",
+      "knee (patella/lateral condyle)",
+      "ankle",
+      "heel",
+      "foot_index (toe)",
+      "barbell_end_cap"
+    ],
+    "occluded_or_unassessable_in_2d_side_view": [
+      "Stance width (shoulder-width heels) and 30-degree toe-out angle (Ref p. 14, 19-20, 35)",
+      "Knee tracking parallel to feet / knees shoved out laterally (Ref p. 14, 22, 35)",
+      "Grip width and thumbs-on-top wrist alignment (Ref p. 27-29)",
+      "Exact bar placement relative to spine of scapula (obscured by plates/arms in side view; inferred via torso angle) (Ref p. 13, 29-30)"
+    ]
+  },
+  "criteria": [
+    {
+      "id": "CRIT_01_DEPTH",
+      "name": "Full Squat Depth (Below Parallel)",
+      "source_citation": "Reference Page 2 (Figure 2-1), Page 15, Page 17 (Figure 2-10), Page 35",
+      "side_view_assessable": true,
+      "rule_description": "The hip joint (apex of the crease of the shorts) must drop vertically below the level of the top of the patella (knee joint) at the bottom position.",
+      "evaluation_logic": {
+        "metric": "hip_y_minus_knee_y_at_bottom",
+        "meets_standard": "Hip landmark Y-coordinate drops below Knee landmark Y-coordinate (hip_y > knee_y in image coordinates) by a clear margin.",
+        "does_not_meet_standard": "Hip landmark remains level with or above the top of the knee landmark at lowest point of descent (partial/high squat).",
+        "cannot_assess": "Hip or knee landmark visibility < 0.65 (e.g., occluded by weight plates, rack uprights, or baggy clothing)."
+      },
+      "actionable_feedback_pass": "Hip crease dropped clearly below the top of the patella, engaging the posterior chain stretch reflex (Ref p. 2, 15).",
+      "actionable_feedback_fail": "Squat depth stopped above parallel. Push hips back, shove knees out to make room for the torso, and commit to dropping the hip crease below the top of the knee (Ref p. 2, 15, 35)."
+    },
+    {
+      "id": "CRIT_02_BAR_PATH",
+      "name": "Vertical Bar Path Over Midfoot",
+      "source_citation": "Reference Pages 6-11 (Figures 2-3, 2-4, 2-5, 2-7)",
+      "side_view_assessable": true,
+      "rule_description": "Because gravity acts strictly vertically, the barbell must travel in a straight vertical line directly over the middle of the foot (midfoot balance point, halfway between heel and toe).",
+      "evaluation_logic": {
+        "metric": "horizontal_bar_deviation_and_midfoot_alignment",
+        "meets_standard": "Horizontal excursion of the barbell/shoulder proxy during the rep is minimal and remains aligned over the midfoot.",
+        "does_not_meet_standard": "Barbell drifts forward toward the toes or shifts significantly horizontally, creating inefficient moment arms and extra isometric work.",
+        "cannot_assess": "Foot landmarks (heel/toe) are cropped out of frame or bar/shoulder tracking confidence < 0.65."
+      },
+      "actionable_feedback_pass": "Bar path remained vertical and balanced over the midfoot throughout descent and ascent (Ref p. 8-11).",
+      "actionable_feedback_fail": "Bar drifted horizontally out of balance over the midfoot. Keep weight balanced over the whole foot and avoid letting the chest collapse forward at the bottom (Ref p. 11, 32)."
+    },
+    {
+      "id": "CRIT_03_BACK_ANGLE",
+      "name": "Inclined Torso / Back Angle (~45 Degrees)",
+      "source_citation": "Reference Page 9 (Figure 2-5), Page 11, Page 13 (Figure 2-8), Page 22 (Figure 2-13), Page 32 (Figure 2-22)",
+      "side_view_assessable": true,
+      "rule_description": "In a low-bar squat, the torso is held rigid and inclined at approximately 45 degrees from horizontal at the bottom\u2014neither overly vertical nor collapsing horizontally.",
+      "evaluation_logic": {
+        "metric": "back_angle_from_horizontal_degrees",
+        "meets_standard": "Torso angle relative to horizontal floor at the bottom position falls between 35\u00b0 and 58\u00b0.",
+        "does_not_meet_standard": "Back angle > 58\u00b0 (too vertical) or < 35\u00b0 (chest collapsing/flopping forward).",
+        "cannot_assess": "Shoulder or hip landmarks occluded or camera angle is not a true side profile."
+      },
+      "actionable_feedback_pass": "Torso maintained a strong ~45\u00b0 inclined back angle, keeping the hamstrings loaded and bar over midfoot (Ref p. 13, 22).",
+      "actionable_feedback_fail_vertical": "Torso stayed too vertical at the bottom. Sit the hips back and lean the chest forward to ~45\u00b0 so the hamstrings can contribute to hip drive (Ref p. 13, 17, 35).",
+      "actionable_feedback_fail_horizontal": "Torso leaned too far forward (< 35\u00b0). Lift the chest and elbows to keep the thoracic spine rigid (Ref p. 29, 32, 35)."
+    },
+    {
+      "id": "CRIT_04_HIP_DRIVE",
+      "name": "Hip Drive Initiation Out of Bottom",
+      "source_citation": "Reference Page 1, Page 16, Pages 22-23 (Figure 2-14), Page 32 (Figure 2-22), Page 35",
+      "side_view_assessable": true,
+      "rule_description": "Ascent out of the bottom must be initiated by driving the hips/sacrum straight up\u2014not by lifting the chest first or shooting hips up without chest following.",
+      "evaluation_logic": {
+        "metric": "ascent_hip_vs_shoulder_vertical_velocity_ratio",
+        "meets_standard": "Hips rise immediately at the turnaround without excessive torso pitch-over.",
+        "does_not_meet_standard": "Chest rises before hips OR hips shoot up while chest drops during initial ascent.",
+        "cannot_assess": "Turnaround frame unclear or torso landmarks occluded."
+      },
+      "actionable_feedback_pass": "Ascent was driven smoothly by the hips rising out of the bottom while maintaining back angle (Ref p. 22-23, 32).",
+      "actionable_feedback_fail": "Back angle shifted significantly during initial ascent. Drive the sacral area straight up out of the bottom while keeping the chest tight against the bar (Ref p. 1, 22, 35)."
+    },
+    {
+      "id": "CRIT_05_EYE_GAZE",
+      "name": "Neutral Cervical Spine & Downward Eye Gaze",
+      "source_citation": "Reference Pages 23-26 (Figures 2-15, 2-16), Page 32, Page 35",
+      "side_view_assessable": "partial",
+      "rule_description": "The lifter should tuck the chin slightly and look at a fixed point on the floor 4\u20135 feet ahead rather than looking up at the ceiling.",
+      "evaluation_logic": {
+        "metric": "head_neck_alignment_angle",
+        "meets_standard": "Ear-to-shoulder vector aligns naturally with the torso plane (neutral cervical spine).",
+        "does_not_meet_standard": "Head is pitched sharply upward relative to torso angle.",
+        "cannot_assess": "Head/ear landmarks cropped out of frame or obscured by plates/arms."
+      },
+      "actionable_feedback_pass": "Cervical spine stayed neutral with gaze directed downward toward the floor (Ref p. 24-26).",
+      "actionable_feedback_fail": "Head pitched upward during the squat. Fix your gaze on a spot on the floor 4\u20135 feet in front of you to keep your neck neutral and maximize hip drive (Ref p. 24-26, 35)."
+    },
+    {
+      "id": "CRIT_06_STANCE_AND_KNEE_OUT",
+      "name": "Stance Width, Toe Angle & Lateral Knee Tracking",
+      "source_citation": "Reference Page 14, Pages 19-22 (Figures 2-12, 2-13), Page 32, Page 35",
+      "side_view_assessable": false,
+      "rule_description": "Heels should be shoulder-width apart, toes pointed out ~30 degrees, and knees shoved out parallel to the feet.",
+      "evaluation_logic": {
+        "cannot_assess": "Cannot be reliably measured from a single 2D side-view camera because medial/lateral knee valgus and stance width occur in the frontal/transverse plane."
+      },
+      "actionable_feedback_unassessable": "Requires a front or 45-degree oblique camera view to verify shoulder-width heels, 30\u00b0 toe-out, and knees tracking over toes (Ref p. 19-20)."
+    }
+  ]
+}
